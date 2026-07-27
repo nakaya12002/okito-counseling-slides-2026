@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- ▼差し替え: タイトルと説明 -->
+<title>LANAP（ラナップ） ｜ おきとう歯科クリニック</title>
+<meta name="description" content="LANAP（ラナップ）とFDA承認について、患者さん向けにご説明します。">
+<!-- ▲ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   患者さん説明用 スクロール型スライド ｜ 共通スタイル
+   ------------------------------------------------------------
+   ★ 触っていいのは下の■A ■B だけ。それ以外のCSSは完成品。
+     ■A 配色    … references/palettes.md からブロックごと貼り替え
+     ■B 文字の大きさ … --fs の数値だけ変える
+   ============================================================ */
+
+:root{
+
+  /* ══■A 配色 ここからパレット ══════════════════════════
+     references/palettes.md の好きなパレットで
+     この :root 内の「配色」ブロックを丸ごと置き換える。
+     変数名は絶対に変えない（CSS全体が壊れる）。
+     ─────────────────────────────────────── */
+        /* palette: midnight（ダーク基調） */
+  --bg:         #1C1917;
+  --bg-2:       #232019;
+  --surface:    #2A2622;
+  --tint:       #322C25;
+  --hi:         #35302A;
+
+  --accent:     #C9A961;
+  --accent-lt:  #DEC489;
+  --accent-pale:#6B5A38;
+
+  --ink:        #F5EFE6;
+  --ink-mid:    #D6CCBE;
+  --ink-soft:   #A2968A;
+
+  --dark-1:     #14110F;
+  --dark-2:     #1E1A16;
+  --dark-3:     #100E0C;
+  --on-dark:    #F5EFE6;
+  --on-dark-1:  #E9D9B7;
+  --on-dark-2:  #FFF6E4;
+  --on-dark-3:  #C9A961;
+
+  --line:       rgba(201,169,97,.30);
+  --line-soft:  rgba(245,239,230,.10);
+  --dot:        rgba(245,239,230,.20);
+  /* ══════════════════════════════════════════════ */
+
+
+  /* --- 以下は触らない ------------------------------------ */
+
+  /* 見出しは --fs の4割だけ追従させる。
+     巨大な見出しまで等倍で拡大すると、1文字だけ次行に落ちて崩れるため。
+     読ませる文字（本文・リード・キャプション）は --fs に等倍で追従する。 */
+  --fs-h: calc(1 + (var(--fs) - 1) * 0.4);
+
+  /* 書体 */
+  --serif: "Shippori Mincho B1","Noto Serif JP","Yu Mincho","YuMincho","Hiragino Mincho ProN",serif;
+  --sans:  "Noto Sans JP","Yu Gothic","YuGothic","Hiragino Sans","Meiryo",sans-serif;
+  --latin: "Cormorant Garamond","Times New Roman",serif;
+
+  /* 文字サイズトークン
+     ・表示用の巨大文字（hero / huge / step番号）は拡大しない＝折り返し事故を防ぐ
+     ・見出し（h2 / h3 / 引用）は --fs-h ＝ 4割だけ追従
+     ・読ませる文字（本文・リード・キャプション）は --fs に等倍で追従 */
+  --t-hero:  clamp(30px, 6.2vw, 64px);
+  --t-huge:  clamp(34px, 7vw,   76px);
+  --t-step:  clamp(42px, 7vw,   80px);
+
+  --t-h2:    calc(clamp(26px, 4.5vw, 46px)   * var(--fs-h));
+  --t-h2s:   calc(clamp(24px, 3.5vw, 37px)   * var(--fs-h));  /* 2カラム内の見出し */
+  --t-h3:    calc(clamp(19px, 2.6vw, 26px)   * var(--fs-h));
+  --t-pull:  calc(clamp(18px, 2.9vw, 29px)   * var(--fs-h));  /* 引用・言い切りの一文 */
+  --t-big:   calc(clamp(21px, 3.6vw, 38px)   * var(--fs-h));  /* 中央寄せの大きめ文 */
+
+  --t-lead:  calc(clamp(17px, 2.2vw, 21px)   * var(--fs));
+  --t-body:  calc(clamp(15px, 1.75vw,17.5px) * var(--fs));
+  --t-small: calc(clamp(13.5px,1.55vw,15px)  * var(--fs));
+  --t-cap:   calc(clamp(12.5px,1.4vw, 14px)  * var(--fs));
+  --t-eye:   calc(clamp(11px, 1.5vw, 13px)   * var(--fs));
+  --t-num:   calc(clamp(25px, 3.6vw, 38px)   * var(--fs));
+
+  /* 余白 */
+  --pad: clamp(20px, 5vw, 64px);
+  --sec-y: clamp(88px, 13vh, 168px);
+  --maxw: 1080px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  line-height:2.05;
+  letter-spacing:.045em;
+  font-feature-settings:"palt" 1;
+  overflow-x:hidden;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{ max-width:100%; height:auto; display:block; }
+
+/* 紙の質感 */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none; z-index:9998;
+  opacity:.5; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   共通パーツ
+   ============================================================ */
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.wrap-wide{ max-width:1280px; }
+.wrap-narrow{ max-width:760px; }
+
+section{ position:relative; padding-block:var(--sec-y); }
+
+/* 章ラベル */
+.eyebrow{
+  font-family:var(--latin);
+  font-size:var(--t-eye);
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin:0 0 clamp(18px,2.6vw,26px);
+  display:flex; align-items:center; gap:14px;
+  font-weight:400;
+}
+.eyebrow::before{
+  content:""; width:clamp(26px,4vw,46px); height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent-lt));
+  flex:none;
+}
+.eyebrow .num{ font-size:.92em; color:var(--accent-lt); letter-spacing:.2em; }
+
+/* Cormorantは既定がオールドスタイル数字＝数字の高さが揃わない。
+   金額と番号は必ずライニング数字に固定する */
+.eyebrow .num,
+.step-no,
+.card .price .amt,
+.price-row .vl,
+.gallery figcaption b{
+  font-variant-numeric:lining-nums;
+  font-feature-settings:"lnum" 1;
+}
+
+/* 見出し */
+h2{
+  font-family:var(--serif); font-weight:500;
+  font-size:var(--t-h2);
+  line-height:1.62; letter-spacing:.06em;
+  margin:0 0 clamp(24px,3.4vw,38px);
+  color:var(--ink);
+}
+h3{
+  font-family:var(--serif); font-weight:500;
+  font-size:var(--t-h3);
+  line-height:1.75; letter-spacing:.055em;
+  margin:0 0 .8em;
+}
+p{ margin:0 0 1.35em; font-size:var(--t-body); color:var(--ink-mid); }
+p:last-child{ margin-bottom:0; }
+strong{ font-weight:700; color:var(--ink); }
+
+.lead{
+  font-family:var(--serif);
+  font-size:var(--t-lead);
+  line-height:2.15; color:var(--ink-mid); letter-spacing:.07em;
+}
+
+.rule{
+  width:100%; height:1px; border:0; margin:0;
+  background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);
+}
+
+/* ============================================================
+   スクロール進捗 & ナビ
+   ============================================================ */
+
+#progress{
+  position:fixed; top:0; left:0; height:2px; width:0%;
+  background:linear-gradient(90deg,var(--accent-lt),var(--accent));
+  z-index:9999; transition:width .08s linear;
+}
+
+#dots{
+  position:fixed; right:clamp(12px,2vw,26px); top:50%;
+  transform:translateY(-50%); z-index:900;
+  display:flex; flex-direction:column; gap:15px;
+  opacity:0; pointer-events:none; transition:opacity .5s ease;
+}
+#dots.on{ opacity:1; pointer-events:auto; }
+#dots button{
+  --d:7px;
+  appearance:none; border:0; padding:0; cursor:pointer;
+  width:var(--d); height:var(--d); border-radius:50%;
+  background:var(--dot);
+  position:relative; transition:background .3s, transform .3s;
+}
+#dots button:hover{ background:var(--accent-lt); transform:scale(1.35); }
+#dots button.active{ background:var(--accent); transform:scale(1.5); }
+#dots button span{
+  position:absolute; right:calc(100% + 12px); top:50%;
+  transform:translateY(-50%) translateX(6px);
+  font-family:var(--serif); font-size:12px; letter-spacing:.14em;
+  white-space:nowrap; color:var(--ink-mid);
+  background:color-mix(in srgb, var(--bg) 94%, transparent);
+  padding:3px 11px; border-radius:999px;
+  border:1px solid var(--line);
+  opacity:0; pointer-events:none;
+  transition:opacity .28s ease, transform .28s ease;
+}
+#dots button:hover span{ opacity:1; transform:translateY(-50%) translateX(0); }
+@media (max-width:900px){ #dots{ display:none; } }
+
+/* ============================================================
+   出現アニメーション
+   ============================================================ */
+
+.rv{ opacity:0; transform:translateY(26px); transition:opacity 1s cubic-bezier(.22,.7,.3,1), transform 1s cubic-bezier(.22,.7,.3,1); }
+.rv.in{ opacity:1; transform:none; }
+.rv.d1{ transition-delay:.10s } .rv.d2{ transition-delay:.20s }
+.rv.d3{ transition-delay:.30s } .rv.d4{ transition-delay:.40s }
+.rv.d5{ transition-delay:.50s } .rv.d6{ transition-delay:.60s }
+
+.line{ display:block; overflow:hidden; }
+.line > i{
+  display:inline-block; font-style:normal;
+  transform:translateY(105%); opacity:0;
+  transition:transform 1.05s cubic-bezier(.19,.85,.24,1), opacity 1.05s ease;
+}
+.in .line > i, .line.in > i{ transform:none; opacity:1; }
+.line:nth-child(2) > i{ transition-delay:.13s }
+.line:nth-child(3) > i{ transition-delay:.26s }
+.line:nth-child(4) > i{ transition-delay:.39s }
+
+/* ============================================================
+   [HERO] 表紙
+   ============================================================ */
+
+#hero{
+  min-height:100svh;
+  display:flex; align-items:center;
+  padding-block:clamp(90px,14vh,140px) clamp(70px,10vh,110px);
+  background:
+    radial-gradient(120% 85% at 78% 8%, var(--hi) 0%, transparent 58%),
+    radial-gradient(95% 70% at 12% 96%, var(--tint) 0%, transparent 62%),
+    linear-gradient(168deg, var(--bg-2) 0%, var(--bg) 46%, var(--tint) 100%);
+  overflow:hidden;
+}
+#hero .wrap{ position:relative; z-index:2; }
+
+.orb{ position:absolute; border-radius:50%; border:1px solid var(--line); pointer-events:none; }
+.orb.a{ width:min(74vw,760px); aspect-ratio:1; right:-19vw; top:-14vh; }
+.orb.b{ width:min(50vw,520px); aspect-ratio:1; right:-6vw;  top:6vh;  opacity:.6; }
+.orb.c{ width:min(34vw,340px); aspect-ratio:1; left:-12vw; bottom:-9vh; opacity:.7; }
+.orb-fill{
+  position:absolute; width:min(38vw,400px); aspect-ratio:1; border-radius:50%;
+  right:2vw; top:14vh;
+  background:radial-gradient(circle at 32% 28%, var(--surface), color-mix(in srgb, var(--tint) 50%, transparent) 55%, transparent);
+  filter:blur(2px);
+  animation:float 15s ease-in-out infinite;
+}
+@keyframes float{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-22px) } }
+
+.hero-mark{
+  font-family:var(--latin); font-size:var(--t-eye);
+  letter-spacing:.42em; color:var(--accent); text-transform:uppercase;
+  margin-bottom:clamp(26px,4vw,42px);
+}
+#hero h1{
+  font-family:var(--serif); font-weight:500;
+  font-size:var(--t-hero);
+  line-height:1.55; letter-spacing:.055em;
+  margin:0 0 clamp(28px,4vw,44px);
+  color:var(--ink);
+}
+/* 見出しのマーカー */
+#hero h1 em{
+  font-style:normal;
+  background:linear-gradient(transparent 70%, color-mix(in srgb, var(--accent-pale) 85%, transparent) 70%, color-mix(in srgb, var(--accent-pale) 85%, transparent) 96%, transparent 96%);
+}
+.hero-sub{
+  font-family:var(--serif); font-size:var(--t-lead);
+  color:var(--ink-soft); letter-spacing:.1em; line-height:2.1;
+  margin-bottom:clamp(30px,4.5vw,46px);
+}
+.hero-clinic{
+  display:inline-flex; align-items:center; gap:13px;
+  font-family:var(--serif); font-size:var(--t-small);
+  letter-spacing:.17em; color:var(--ink-mid);
+  padding-top:clamp(20px,3vw,28px);
+  border-top:1px solid var(--line);
+}
+.hero-clinic::before{ content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none; }
+
+.scroll-cue{
+  position:absolute; left:50%; bottom:clamp(24px,4vh,42px);
+  transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:11px;
+  font-family:var(--latin); font-size:11px; letter-spacing:.3em;
+  color:var(--accent); z-index:3;
+}
+.scroll-cue .bar{
+  width:1px; height:clamp(38px,6vh,58px);
+  background:linear-gradient(180deg,var(--accent-lt),transparent);
+  position:relative; overflow:hidden;
+}
+.scroll-cue .bar::after{
+  content:""; position:absolute; inset:0; background:var(--accent);
+  animation:cue 2.4s cubic-bezier(.65,0,.35,1) infinite;
+}
+@keyframes cue{ 0%{ transform:translateY(-100%) } 55%,100%{ transform:translateY(100%) } }
+
+/* ============================================================
+   [ASK] 中央寄せの問いかけ
+   ============================================================ */
+
+.sec-ask{ background:var(--surface); text-align:center; }
+.sec-ask .eyebrow{ justify-content:center; }
+.sec-ask .big{
+  font-family:var(--serif); font-weight:500;
+  font-size:var(--t-big);
+  line-height:1.95; letter-spacing:.07em; color:var(--ink);
+  margin:0 0 clamp(30px,4.5vw,46px);
+}
+.sec-ask .note{ font-size:var(--t-lead); color:var(--ink-soft); line-height:2.3; }
+.why{
+  font-family:var(--serif);
+  font-size:calc(clamp(19px,3vw,30px) * var(--fs-h));
+  color:var(--accent); letter-spacing:.14em;
+  margin-top:clamp(34px,5vw,54px);
+}
+
+/* ============================================================
+   [SPLIT] 文章＋図の2カラム
+   ============================================================ */
+
+.split{
+  display:grid; grid-template-columns:1.06fr .94fr;
+  gap:clamp(30px,5vw,70px); align-items:center;
+}
+.split h2{ font-size:var(--t-h2s); }   /* 幅が狭いので見出しを抑える */
+@media (max-width:820px){
+  .split{ grid-template-columns:1fr; }
+  .split h2{ font-size:var(--t-h2); }
+}
+
+.fig{ width:100%; max-width:460px; margin-inline:auto; }
+.fig svg{ width:100%; height:auto; overflow:visible; }
+.fig-label{ font-family:var(--serif); font-size:13px; letter-spacing:.1em; fill:var(--accent); }
+
+/* 図のスクロール連動アニメーション（SVG内のclassで使う） */
+.f-show{ opacity:0; transition:opacity .9s ease .5s; }
+.in .f-show{ opacity:1; }
+.f-pop circle,.f-pop rect,.f-pop path{
+  opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(0);
+  transition:opacity .6s ease, transform .6s cubic-bezier(.34,1.56,.64,1);
+}
+.in .f-pop > *{ opacity:1; transform:none; }
+.in .f-pop > *:nth-child(1){ transition-delay:.90s }
+.in .f-pop > *:nth-child(2){ transition-delay:1.02s }
+.in .f-pop > *:nth-child(3){ transition-delay:1.14s }
+.in .f-pop > *:nth-child(4){ transition-delay:1.26s }
+.in .f-pop > *:nth-child(5){ transition-delay:1.38s }
+.f-late{ opacity:0; transition:opacity .8s ease 1.5s; }
+.in .f-late{ opacity:1; }
+
+.pull{
+  font-family:var(--serif);
+  font-size:var(--t-pull);
+  line-height:1.95; letter-spacing:.07em; color:var(--ink);
+  padding:clamp(26px,4vw,40px) 0 0;
+  border-top:1px solid var(--line);
+  margin-top:clamp(34px,5vw,52px);
+}
+.pull b{ font-weight:600; color:var(--accent); }
+
+/* ============================================================
+   [COMPARE] 2枚並置 ／ [GALLERY] 3枚 ／ 拡大表示
+   ============================================================ */
+
+.compare{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(16px,2.8vw,32px); align-items:start;
+}
+@media (max-width:760px){ .compare{ grid-template-columns:1fr; max-width:520px; margin-inline:auto; } }
+.compare figure{ margin:0; position:relative; }
+.compare .frame{
+  overflow:hidden; border-radius:2px; aspect-ratio:16/9;
+  background:var(--tint);
+  box-shadow:0 22px 54px -30px rgba(43,35,32,.45);
+}
+/* 写真の縦横比に合わせる。既定は16/9だが、元写真が4:3なら .compare に r43 を足す。
+   合っていない比率で表示すると、上下が切れて所見が画面から消える */
+.compare.r43 .frame{ aspect-ratio:4/3; }
+.compare.r11 .frame{ aspect-ratio:1/1; }
+.compare.rfree .frame{ aspect-ratio:auto; }
+.compare.rfree .frame img{ height:auto; }
+.compare .frame img{ width:100%; height:100%; object-fit:cover; }
+.compare .tag{
+  position:absolute; top:12px; left:12px; z-index:2;
+  font-family:var(--latin); font-size:clamp(10px,1.4vw,12px);
+  letter-spacing:.24em; text-transform:uppercase;
+  color:#fff; background:rgba(43,35,32,.52);
+  backdrop-filter:blur(6px);
+  padding:5px 13px; border-radius:999px; pointer-events:none;
+}
+.compare .good .tag{ background:color-mix(in srgb, var(--accent) 85%, transparent); }
+.compare figcaption{ margin-top:15px; font-size:var(--t-cap); line-height:2; color:var(--ink-soft); letter-spacing:.05em; }
+.compare figcaption b{
+  display:block; font-family:var(--serif); font-weight:500;
+  font-size:var(--t-small); color:var(--ink);
+  margin-bottom:6px; letter-spacing:.06em; line-height:1.8;
+}
+.compare .good figcaption b{ color:var(--accent); }
+
+/* 症例写真の注釈。同一症例である旨・術式・自由診療である旨・個人差を書く場所。
+   医療広告ガイドライン上、術前術後の写真には必ずこの注釈を添える */
+.case-note{
+  margin-top:clamp(20px,3vw,30px);
+  padding:clamp(16px,2.2vw,22px) clamp(18px,2.6vw,26px);
+  border-left:2px solid var(--accent-lt);
+  background:color-mix(in srgb, var(--surface) 55%, transparent);
+  font-size:var(--t-cap); line-height:2.1; color:var(--ink-soft);
+  letter-spacing:.04em;
+}
+.case-note strong{ color:var(--accent); font-weight:600; }
+
+.gallery{
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:clamp(14px,2.4vw,28px);
+  margin-top:clamp(46px,7vw,80px);
+}
+@media (max-width:700px){ .gallery{ grid-template-columns:1fr; max-width:400px; margin-inline:auto; } }
+.gallery figure{ margin:0; }
+.gallery .frame{
+  overflow:hidden; border-radius:2px; aspect-ratio:3/4;
+  box-shadow:0 16px 40px -24px rgba(43,35,32,.45);
+  background:var(--tint);
+}
+.gallery img{ width:100%; height:100%; object-fit:cover; transition:transform 1.5s cubic-bezier(.22,.7,.3,1); }
+.gallery figure:hover img{ transform:scale(1.06); }
+.gallery figcaption{ margin-top:13px; font-size:var(--t-cap); line-height:1.95; color:var(--ink-soft); letter-spacing:.06em; }
+.gallery figcaption b{
+  display:block; font-family:var(--latin); font-size:12px;
+  letter-spacing:.24em; color:var(--accent); margin-bottom:5px; font-weight:400;
+}
+
+/* 写真の拡大（説明中にタップで大きく） */
+[data-zoom]{ cursor:zoom-in; }
+#lightbox{
+  position:fixed; inset:0; z-index:9990;
+  display:grid; place-items:center;
+  padding:clamp(16px,4vw,48px);
+  background:rgba(30,25,22,.9); backdrop-filter:blur(8px);
+  opacity:0; visibility:hidden;
+  transition:opacity .35s ease, visibility .35s;
+  cursor:zoom-out;
+}
+#lightbox.on{ opacity:1; visibility:visible; }
+#lightbox img{
+  max-width:100%; max-height:86vh; border-radius:3px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7);
+  transform:scale(.96); transition:transform .4s cubic-bezier(.22,.7,.3,1);
+}
+#lightbox.on img{ transform:none; }
+#lightbox .cap{
+  position:absolute; left:0; right:0; bottom:clamp(14px,3vw,28px);
+  text-align:center; color:rgba(246,240,232,.85);
+  font-size:13px; letter-spacing:.09em; padding-inline:24px;
+}
+.zoom-hint{ text-align:center; font-size:var(--t-cap); color:var(--ink-soft); letter-spacing:.13em; margin-top:20px; }
+
+/* ============================================================
+   [CARDS] 2択カード（片方を推し色に）
+   ============================================================ */
+
+.cards{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(18px,3vw,32px); margin-top:clamp(12px,2vw,20px);
+}
+@media (max-width:820px){ .cards{ grid-template-columns:1fr; } }
+
+.card{
+  position:relative;
+  padding:clamp(30px,4.4vw,50px) clamp(24px,3.4vw,42px);
+  border:1px solid var(--line-soft); border-radius:3px;
+  background:var(--bg);
+  display:flex; flex-direction:column;
+  transition:transform .7s cubic-bezier(.22,.7,.3,1), box-shadow .7s ease;
+}
+.card:hover{ transform:translateY(-6px); box-shadow:0 30px 60px -38px rgba(43,35,32,.42); }
+.card.accent{
+  border-color:var(--line);
+  background:linear-gradient(168deg, var(--hi) 0%, var(--bg-2) 100%);
+  box-shadow:0 22px 54px -34px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.card.accent::before{
+  content:""; position:absolute; inset:0; border-radius:3px;
+  border:1px solid var(--accent-lt); opacity:.4; pointer-events:none; margin:5px;
+}
+.card .kind{
+  font-family:var(--latin); font-size:11.5px; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--ink-soft); margin-bottom:14px;
+}
+.card.accent .kind{ color:var(--accent); }
+.card h3{ margin-bottom:.7em; font-size:calc(clamp(20px,2.7vw,28px) * var(--fs-h)); }
+.card .desc{ font-size:var(--t-body); color:var(--ink-mid); line-height:2.1; margin-bottom:auto; }
+.card .price{ margin-top:clamp(24px,3.4vw,34px); padding-top:clamp(18px,2.6vw,24px); border-top:1px solid var(--line-soft); }
+.card.accent .price{ border-top-color:var(--line); }
+.card .price .amt{ font-family:var(--latin); font-size:var(--t-num); line-height:1.25; color:var(--ink); letter-spacing:.02em; }
+.card.accent .price .amt{ color:var(--accent); }
+.card .price .amt small{ font-family:var(--sans); font-size:.36em; letter-spacing:.1em; margin-left:.4em; color:var(--ink-soft); }
+.card .price .cond{ font-size:var(--t-cap); color:var(--ink-soft); margin-top:8px; line-height:1.9; }
+
+.after-cards{
+  text-align:center; margin-top:clamp(34px,5vw,52px);
+  font-family:var(--serif); font-size:var(--t-lead);
+  letter-spacing:.08em; color:var(--ink-mid); line-height:2.2;
+}
+.after-cards b{ color:var(--accent); font-weight:600; }
+
+/* ============================================================
+   [DIFF] 反転セクション（1枚の言い切り）
+   ============================================================ */
+
+.sec-diff{
+  background:linear-gradient(165deg, var(--dark-1) 0%, var(--dark-2) 55%, var(--dark-3) 100%);
+  color:var(--on-dark); text-align:center; overflow:hidden;
+}
+.sec-diff::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(70% 55% at 50% 42%, color-mix(in srgb, var(--accent-lt) 16%, transparent), transparent 70%);
+}
+.sec-diff .wrap{ position:relative; z-index:2; }
+.sec-diff .eyebrow{ color:var(--on-dark-3); justify-content:center; }
+.sec-diff .eyebrow::before{ background:linear-gradient(90deg,transparent,var(--on-dark-3)); }
+.sec-diff .q{
+  font-family:var(--serif); font-size:var(--t-lead);
+  letter-spacing:.1em; color:color-mix(in srgb, var(--on-dark) 65%, transparent);
+  margin-bottom:clamp(22px,3.4vw,34px);
+}
+.sec-diff .a{
+  font-family:var(--serif); font-weight:500;
+  font-size:var(--t-huge);
+  line-height:1.4; letter-spacing:.09em;
+  margin:0 0 clamp(26px,4vw,40px);
+  background:linear-gradient(100deg, var(--on-dark-1) 0%, var(--on-dark-2) 42%, var(--on-dark-3) 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.sec-diff .tail{ color:color-mix(in srgb, var(--on-dark) 75%, transparent); font-size:var(--t-body); line-height:2.3; }
+
+/* ============================================================
+   [STEPS] 番号つき工程（左右交互）
+   ============================================================ */
+
+.step{
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:clamp(26px,4.6vw,66px); align-items:center;
+  padding-block:clamp(40px,6.5vw,80px);
+  border-top:1px solid var(--line-soft);
+}
+.step:first-of-type{ border-top:0; }
+.step:nth-child(even) .step-media{ order:-1; }
+@media (max-width:820px){
+  .step{ grid-template-columns:1fr; gap:26px; }
+  .step:nth-child(even) .step-media{ order:0; }
+}
+.step-no{
+  font-family:var(--latin); font-size:var(--t-step);
+  line-height:1; color:var(--accent-pale);
+  margin-bottom:clamp(10px,1.6vw,16px); letter-spacing:.02em;
+}
+.step h3{ font-size:calc(clamp(19px,2.7vw,29px) * var(--fs-h)); margin-bottom:.85em; }
+.step-media figure{ margin:0; }
+.step-media img{ width:100%; border-radius:2px; box-shadow:0 22px 52px -30px rgba(43,35,32,.5); }
+.step-media figcaption{ margin-top:12px; font-size:var(--t-cap); color:var(--ink-soft); letter-spacing:.08em; line-height:1.9; }
+/* 元画像が小さい／縦長のものは拡大しすぎない */
+.step-media figure.sm{ max-width:400px; margin-inline:auto; }
+.step-media figure.pt{ max-width:300px; margin-inline:auto; }
+.step-media figure.pt img{ box-shadow:0 18px 44px -28px rgba(43,35,32,.42); }
+
+/* 図の積み上げアニメーション */
+.layers{ width:100%; max-width:360px; margin-inline:auto; }
+.layers svg{ width:100%; height:auto; }
+.ly{
+  opacity:0; transform:translateY(16px);
+  transform-box:fill-box; transform-origin:center bottom;
+  transition:opacity .75s ease, transform .75s cubic-bezier(.22,.7,.3,1);
+}
+.in .ly{ opacity:1; transform:none; }
+.in .ly1{ transition-delay:.35s } .in .ly2{ transition-delay:.65s }
+.in .ly3{ transition-delay:.95s } .in .ly4{ transition-delay:1.25s }
+.ly-shine{ opacity:0; transition:opacity .9s ease 1.75s; }
+.in .ly-shine{ opacity:1; }
+
+/* 対比する2枚（たとえ話の画像） */
+.duo{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2vw,22px); margin-top:clamp(22px,3.4vw,34px); }
+.duo figure{ margin:0; }
+.duo .frame{ overflow:hidden; border-radius:2px; aspect-ratio:3/4; box-shadow:0 16px 40px -26px rgba(43,35,32,.5); }
+.duo img{ width:100%; height:100%; object-fit:cover; }
+.duo figcaption{ margin-top:11px; font-size:var(--t-cap); line-height:1.9; color:var(--ink-soft); }
+.duo figcaption b{ display:block; color:var(--ink); font-weight:500; font-size:var(--t-small); margin-bottom:3px; }
+.duo .good figcaption b{ color:var(--accent); }
+
+/* ============================================================
+   [NOTES] 注意事項の3カード
+   ============================================================ */
+
+.notes{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(16px,2.6vw,26px); }
+@media (max-width:880px){ .notes{ grid-template-columns:1fr; } }
+.note-card{
+  background:var(--surface); border:1px solid var(--line-soft); border-radius:3px;
+  padding:clamp(26px,3.6vw,38px) clamp(22px,3vw,32px);
+  display:flex; flex-direction:column;
+}
+.note-card .ic{ width:38px; height:38px; margin-bottom:clamp(16px,2.4vw,22px); color:var(--accent); }
+.note-card .ic svg{ width:100%; height:100%; }
+.note-card h3{ font-size:calc(clamp(16px,2vw,20px) * var(--fs-h)); margin-bottom:.8em; }
+.note-card ul{ margin:0; padding:0; list-style:none; }
+.note-card li{ position:relative; padding-left:19px; font-size:var(--t-small); line-height:2.05; color:var(--ink-mid); margin-bottom:7px; }
+.note-card li::before{ content:""; position:absolute; left:2px; top:.92em; width:5px; height:5px; border-radius:50%; background:var(--accent-lt); }
+.note-card p{ font-size:var(--t-small); line-height:2.05; }
+.note-card .then{
+  margin-top:auto; padding-top:16px; margin-bottom:0;
+  font-size:var(--t-cap); line-height:2; color:var(--accent);
+  border-top:1px solid var(--line);
+}
+.note-card .hours{
+  font-family:var(--serif); font-size:var(--t-small);
+  color:var(--ink); letter-spacing:.05em; line-height:2.1;
+  background:var(--bg-2); border-radius:2px; padding:14px 16px; margin-top:6px;
+}
+
+/* ============================================================
+   [PICKS] 向いている人の2列
+   ============================================================ */
+
+.picks{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,3.4vw,44px); }
+@media (max-width:820px){ .picks{ grid-template-columns:1fr; } }
+.pick{
+  padding:clamp(28px,4vw,42px) clamp(24px,3.2vw,36px); border-radius:3px;
+  background:var(--bg); border:1px solid var(--line-soft);
+}
+.pick.accent{ background:linear-gradient(168deg, var(--hi), var(--bg-2)); border-color:var(--line); }
+.pick h3{ font-size:calc(clamp(17px,2.2vw,22px) * var(--fs-h)); margin-bottom:1.1em; }
+.pick.accent h3{ color:var(--accent); }
+.pick ul{ margin:0; padding:0; list-style:none; }
+.pick li{ position:relative; padding-left:26px; font-size:var(--t-body); line-height:2.15; color:var(--ink-mid); margin-bottom:11px; }
+.pick li:last-child{ margin-bottom:0; }
+.pick li::before{
+  content:""; position:absolute; left:2px; top:.78em;
+  width:13px; height:6px;
+  border-left:1.4px solid var(--accent-lt); border-bottom:1.4px solid var(--accent-lt);
+  transform:rotate(-45deg);
+}
+
+/* ============================================================
+   [PRICE] 料金
+   ============================================================ */
+
+.price-list{ margin-top:clamp(8px,1.4vw,14px); }
+.price-row{
+  display:grid; grid-template-columns:1fr auto; gap:14px 24px; align-items:baseline;
+  padding:clamp(20px,2.8vw,28px) 0; border-bottom:1px solid var(--line-soft);
+}
+.price-row:first-child{ border-top:1px solid var(--line); }
+.price-row .nm{ font-family:var(--serif); font-size:var(--t-lead); letter-spacing:.055em; color:var(--ink); }
+.price-row .nm small{ display:block; font-family:var(--sans); font-size:var(--t-cap); color:var(--ink-soft); letter-spacing:.06em; margin-top:5px; line-height:1.8; }
+.price-row .vl{ font-family:var(--latin); font-size:var(--t-num); color:var(--accent); white-space:nowrap; letter-spacing:.02em; }
+.price-row .vl small{ font-family:var(--sans); font-size:.4em; color:var(--ink-soft); letter-spacing:.1em; margin-left:.35em; }
+.price-fig{ margin:clamp(36px,5.5vw,60px) 0 0; }
+.price-fig img{ width:100%; border-radius:2px; background:#fff; border:1px solid var(--line-soft); }
+.price-fig figcaption{ margin-top:13px; font-size:var(--t-cap); color:var(--ink-soft); letter-spacing:.07em; text-align:center; line-height:1.9; }
+
+/* ============================================================
+   [FAQ] アコーディオン
+   ============================================================ */
+
+.faq-item{ border-bottom:1px solid var(--line-soft); }
+.faq-item:first-child{ border-top:1px solid var(--line); }
+.faq-q{
+  width:100%; appearance:none; background:none; border:0;
+  display:flex; align-items:flex-start; gap:16px;
+  padding:clamp(22px,3vw,30px) 0; cursor:pointer; text-align:left;
+  font-family:var(--serif); font-size:var(--t-lead);
+  letter-spacing:.055em; line-height:1.85; color:var(--ink);
+}
+.faq-q .qm{ font-family:var(--latin); font-size:1.15em; color:var(--accent); flex:none; line-height:1.6; }
+.faq-q .tg{ margin-left:auto; flex:none; width:15px; height:15px; position:relative; margin-top:.55em; }
+.faq-q .tg::before,.faq-q .tg::after{
+  content:""; position:absolute; left:50%; top:50%;
+  background:var(--accent); transition:transform .45s cubic-bezier(.22,.7,.3,1);
+}
+.faq-q .tg::before{ width:15px; height:1.3px; transform:translate(-50%,-50%); }
+.faq-q .tg::after{ width:1.3px; height:15px; transform:translate(-50%,-50%); }
+.faq-item.open .faq-q .tg::after{ transform:translate(-50%,-50%) scaleY(0); }
+.faq-a{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.22,.7,.3,1); }
+.faq-item.open .faq-a{ grid-template-rows:1fr; }
+.faq-a > div{ overflow:hidden; }
+.faq-a p{ padding:0 0 clamp(24px,3.2vw,32px) clamp(28px,3.6vw,38px); font-size:var(--t-body); line-height:2.2; margin:0; }
+
+/* ============================================================
+   [CLOSING] 締め
+   ============================================================ */
+
+.sec-closing{
+  background:linear-gradient(168deg, var(--bg-2) 0%, var(--bg) 52%, var(--tint) 100%);
+  text-align:center; overflow:hidden;
+}
+.sec-closing .eyebrow{ justify-content:center; }
+.sec-closing .orb{ opacity:.7; }
+.sec-closing .wrap{ position:relative; z-index:2; }
+.close-q{
+  font-family:var(--serif); font-weight:500;
+  font-size:calc(clamp(21px,3.6vw,37px) * var(--fs-h));
+  line-height:1.95; letter-spacing:.08em; color:var(--ink);
+  margin:0 0 clamp(28px,4vw,42px);
+}
+.close-two{ display:flex; flex-wrap:wrap; justify-content:center; gap:clamp(10px,2vw,22px); margin-bottom:clamp(30px,4.4vw,46px); }
+.close-two span{
+  font-family:var(--serif); font-size:var(--t-small);
+  letter-spacing:.09em; color:var(--ink-mid);
+  padding:clamp(12px,1.8vw,17px) clamp(18px,2.8vw,30px);
+  border:1px solid var(--line); border-radius:999px;
+  background:color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.close-msg{ font-size:var(--t-body); line-height:2.4; color:var(--ink-mid); }
+.sign{ margin-top:clamp(44px,6.5vw,74px); padding-top:clamp(26px,3.6vw,36px); border-top:1px solid var(--line); display:inline-block; }
+.sign .nm{ font-family:var(--serif); font-size:var(--t-h3); letter-spacing:.19em; color:var(--ink); }
+.sign .en{ font-family:var(--latin); font-size:11.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--accent); margin-top:9px; }
+
+/* 自由診療の注記 */
+.disclaimer{ background:var(--bg); border-top:1px solid var(--line-soft); padding-block:clamp(34px,5vw,56px); }
+.disclaimer h4{ font-family:var(--serif); font-weight:500; font-size:var(--t-cap); letter-spacing:.13em; color:var(--ink-mid); margin:0 0 14px; }
+.disclaimer ul{ margin:0; padding:0; list-style:none; }
+.disclaimer li{ position:relative; padding-left:15px; font-size:var(--t-cap); line-height:2.05; color:var(--ink-soft); margin-bottom:5px; }
+.disclaimer li::before{ content:"—"; position:absolute; left:0; color:var(--accent-lt); }
+
+/* ============================================================
+   アクセシビリティ / 印刷
+   ============================================================ */
+
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .rv{ opacity:1; transform:none; transition:none; }
+  .line > i{ transform:none; opacity:1; transition:none; }
+  .ly,.f-show,.f-pop > *,.f-late,.ly-shine{ opacity:1; transform:none; transition:none; }
+  .orb-fill,.scroll-cue .bar::after{ animation:none; }
+}
+
+@media print{
+  #progress,#dots,.scroll-cue,.zoom-hint,#lightbox{ display:none !important; }
+  body{ background:#fff; }
+  body::before{ display:none; }
+  section{ padding-block:24px; break-inside:avoid; }
+  .sec-diff{ background:var(--bg-2) !important; color:var(--ink) !important; }
+  .sec-diff .a{ -webkit-text-fill-color:var(--accent); color:var(--accent); }
+  .sec-diff .q,.sec-diff .tail{ color:var(--ink-mid) !important; }
+  .rv,.line > i{ opacity:1 !important; transform:none !important; }
+  .faq-a{ grid-template-rows:1fr !important; }
+  .step,.compare,.gallery,.notes,.picks,.cards{ break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="dots" aria-label="セクション移動">
+  <button data-go="choice" aria-label="選択へ"><span>選択</span></button>
+  <button data-go="lanap" aria-label="LANAPへ"><span>LANAP</span></button>
+  <button data-go="compare" aria-label="比較へ"><span>比較</span></button>
+  <button data-go="semiconductor" aria-label="半導体へ"><span>半導体</span></button>
+  <button data-go="steps" aria-label="流れへ"><span>流れ</span></button>
+  <button data-go="reasons" aria-label="理由へ"><span>理由</span></button>
+  <button data-go="fda" aria-label="FDAへ"><span>FDA</span></button>
+</nav>
+
+<main>
+
+<section id="hero">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb-fill"></div>
+  <div class="wrap">
+    <div class="hero-mark rv">LANAP</div>
+    <h1 class="rv d1">
+      <span class="line"><i>「歯を抜くしかない」</i></span>
+      <span class="line"><i>と言われた方にも<em>選択肢</em>があります</i></span>
+    </h1>
+    <p class="hero-sub rv d3">
+      LANAP（Laser-Assisted New Attachment Procedure）<br>
+      レーザー支援新付着術についてご説明します。
+    </p>
+    <div class="hero-clinic rv d4">おきとう歯科クリニック</div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><span class="bar"></span></div>
+</section>
+
+<section id="ask" class="sec-ask">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv" style="justify-content:center"><span class="num">01</span> &nbsp;Question</p>
+    <p class="big rv d1">「歯茎を切る手術は、<br>怖い…」</p>
+    <p class="note rv d2">歯周病が進行すると、外科的な治療が必要になることがあります。<br>「抜歯しかない」と言われた方にも、保存を目指す選択肢がある場合があります。</p>
+  </div>
+</section>
+
+<section id="choice" style="background:var(--bg-2)">
+  <div class="wrap wrap-wide">
+    <p class="eyebrow rv"><span class="num">02</span> &nbsp;Choice</p>
+    <h2 class="rv d1">治療の考え方の<br>違い</h2>
+    <div class="compare rv d2" style="margin-top:clamp(34px,5vw,56px)">
+      <figure>
+        <span class="tag">従来の流れ</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface);text-align:center">
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:0 0 .5rem">重度の歯周病</p>
+          <p style="font-size:var(--t-h3);color:var(--ink);margin:0 0 .5rem"><strong>抜歯</strong></p>
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:0">↓</p>
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:.5rem 0 0">インプラント・入れ歯</p>
+        </div>
+      </figure>
+      <figure class="good">
+        <span class="tag">LANAP</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface);text-align:center">
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:0 0 .5rem">保存を目指す治療</p>
+          <p style="font-size:var(--t-h3);color:var(--ink);margin:0 0 .5rem"><strong>再生</strong></p>
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:0">↓</p>
+          <p style="font-size:var(--t-body);color:var(--ink-mid);margin:.5rem 0 0">自分の歯の保存</p>
+        </div>
+      </figure>
+    </div>
+    <p class="rv d3" style="font-size:var(--t-small);color:var(--ink-soft);margin-top:1.5rem">※すべての歯が保存できるわけではありません。適応は診察のうえ判断します。</p>
+  </div>
+</section>
+
+<section id="lanap">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv"><span class="num">03</span> &nbsp;What is LANAP</p>
+    <h2 class="rv d1">LANAPとは？</h2>
+    <p class="lead rv d2">
+      <strong>Laser-Assisted New Attachment Procedure</strong><br>
+      （レーザー支援新付着術）
+    </p>
+    <p class="rv d2">FDA承認を受けた、歯周組織の再生を目指す治療法のひとつです。</p>
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px)">
+      <div class="note-card rv d2">
+        <h3>画期的な点</h3>
+        <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+          <li>歯周組織の再生を目指す治療法のひとつ</li>
+          <li>FDA承認を受けた治療（※米国の制度）</li>
+          <li>骨の再生を目指すアプローチ</li>
+        </ul>
+      </div>
+      <div class="note-card rv d3">
+        <h3>従来治療との違い</h3>
+        <p>従来の治療は「切除」が基本となることがあります。LANAPは「再生」を目指すアプローチです。失った歯周組織の回復を目指します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" style="background:var(--bg-2)">
+  <div class="wrap wrap-wide">
+    <p class="eyebrow rv"><span class="num">04</span> &nbsp;Compare</p>
+    <h2 class="rv d1">従来の歯周外科と<br>LANAP</h2>
+    <div class="compare rv d2" style="margin-top:clamp(34px,5vw,56px)">
+      <figure>
+        <span class="tag">従来</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface)">
+          <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+            <li>メスで歯茎を大きく切開</li>
+            <li>骨や歯茎を切除</li>
+            <li>出血が多い</li>
+            <li>縫合が必要</li>
+            <li>術後の腫れと痛み</li>
+            <li>回復に時間がかかる</li>
+            <li>歯茎が下がることがある</li>
+          </ul>
+        </div>
+      </figure>
+      <figure class="good">
+        <span class="tag">LANAP</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface)">
+          <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+            <li>レーザー光で治療</li>
+            <li>組織の再生を目指す</li>
+            <li>出血が少ない場合がある</li>
+            <li>縫合不要な場合がある</li>
+            <li>腫れや痛みが少ない場合がある</li>
+            <li>当日から普通の生活ができる場合がある</li>
+            <li>歯茎の健康な状態を目指す</li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+    <p class="pull rv d3">通常<strong>3回</strong>の治療で完了します（1回の治療時間は一部位に対して<strong>10分程度</strong>）。</p>
+  </div>
+</section>
+
+<section id="semiconductor">
+  <div class="wrap wrap-wide">
+    <p class="eyebrow rv"><span class="num">05</span> &nbsp;Technology</p>
+    <h2 class="rv d1">半導体レーザーでの<br>LANAP</h2>
+    <div class="compare rv d2" style="margin-top:clamp(34px,5vw,56px)">
+      <figure>
+        <span class="tag">従来のLANAP</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface)">
+          <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+            <li>Nd:YAGレーザー専用の場合がある</li>
+            <li>高額な専用機器が必要な場合がある</li>
+            <li>金属部位は不得意とされる</li>
+          </ul>
+        </div>
+      </figure>
+      <figure class="good">
+        <span class="tag">当院のLANAP</span>
+        <div class="frame" style="padding:clamp(20px,3vw,32px);background:var(--surface)">
+          <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+            <li>半導体レーザーで実施</li>
+            <li>YAGレーザーが不得意とされる部位への対応も検討</li>
+            <li>当院で取り組んでいる方法</li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="context" style="background:var(--bg-2)">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv"><span class="num">06</span> &nbsp;Context</p>
+    <h2 class="rv d1">日本での<br>レーザー治療の現状</h2>
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px)">
+      <div class="note-card rv d1">
+        <h3>LANAPについて</h3>
+        <p>LANAPは日本ではまだあまり知られていない治療法です。詳しくは担当医にお尋ねください。</p>
+      </div>
+      <div class="note-card rv d2">
+        <h3>他院のレーザー</h3>
+        <p>多くの医院ではCO₂レーザーが、主に切開・止血の用途で使われています。</p>
+      </div>
+      <div class="note-card rv d3">
+        <h3>当院の取り組み</h3>
+        <p>当院では半導体レーザーを用いたLANAPに対応しています。研究に基づく治療を目指しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap wrap-wide">
+    <p class="eyebrow rv"><span class="num">07</span> &nbsp;Steps</p>
+    <h2 class="rv d1">LANAP治療の流れ</h2>
+    <div class="step rv">
+      <div class="step-body"><div class="step-no">01</div><h3>精密検査</h3><p>歯周ポケットの深さ測定、レントゲン撮影、治療計画の立案</p></div>
+    </div>
+    <div class="step rv">
+      <div class="step-body"><div class="step-no">02</div><h3>第1回レーザー治療</h3><p>病的組織の除去、細菌の殺菌、歯石の除去</p></div>
+    </div>
+    <div class="step rv">
+      <div class="step-body"><div class="step-no">03</div><h3>第2回レーザー治療</h3><p>深部の清掃、治癒の促進、血餅の形成安定</p></div>
+    </div>
+    <div class="step rv">
+      <div class="step-body"><div class="step-no">04</div><h3>第3回レーザー治療</h3><p>最終的な清掃、組織の再生確認、噛み合わせの調整</p></div>
+    </div>
+    <div class="step rv">
+      <div class="step-body"><div class="step-no">05</div><h3>メンテナンス</h3><p>定期的なチェック、再生状況の確認、長期的な安定維持</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reasons" style="background:var(--bg-2)">
+  <div class="wrap wrap-wide">
+    <p class="eyebrow rv"><span class="num">08</span> &nbsp;Reasons</p>
+    <h2 class="rv d1">LANAPを<br>選ぶ理由</h2>
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      <div class="note-card rv d1">
+        <h3>希望</h3>
+        <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+          <li>「抜歯」から「再生」へ</li>
+          <li>自分の歯の保存を目指す</li>
+          <li>歯槽骨の回復を目指す</li>
+        </ul>
+      </div>
+      <div class="note-card rv d2">
+        <h3>安心</h3>
+        <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+          <li>FDA承認の科学的根拠（※米国制度）</li>
+          <li>適応は診察のうえ判断</li>
+          <li>担当医が経過を確認</li>
+        </ul>
+      </div>
+      <div class="note-card rv d3">
+        <h3>当院の取り組み</h3>
+        <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
+          <li>半導体レーザーによるアプローチ</li>
+          <li>YAGレーザーの弱点への対応を検討</li>
+          <li>保存を目指す治療の選択肢</li>
+        </ul>
+      </div>
+    </div>
+    <p class="pull rv d4" style="margin-top:clamp(28px,4vw,40px)">「抜歯以外の選択肢を知ること」から、ご相談いただけます。</p>
+  </div>
+</section>
+
+<section id="fda">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv"><span class="num">09</span> &nbsp;FDA Approval</p>
+    <h2 class="rv d1">FDA承認とは？</h2>
+    <p class="lead rv d2"><strong>FDA = Food and Drug Administration</strong>（米国食品医薬品局）</p>
+    <p class="rv d2">アメリカ政府の機関で、医療機器や薬の安全性をチェックする組織です。日本でいうと「厚生労働省」のようなもので、厳しい審査基準を持つことで知られています。</p>
+
+    <h3 class="rv d3" style="margin-top:clamp(28px,4vw,40px)">なぜFDA承認が重要なのか</h3>
+    <p class="rv d3"><strong>1. 厳格な審査</strong> — 何年もかけて安全性と効果を検証します。科学的なデータが必要で、問題があれば承認されません。</p>
+    <p class="rv d3"><strong>2. 国際的な信頼</strong> — 多くの国が参考にする基準です。</p>
+    <p class="rv d3"><strong>3. 患者さんにとって</strong> — 「実験的な治療」ではなく「確立された治療」であることの目安になります。副作用や合併症のリスクが検討されています。</p>
+
+    <h3 class="rv d3" style="margin-top:clamp(28px,4vw,40px)">日本での状況</h3>
+    <p class="rv d3">アメリカでFDA承認された治療法は日本でも注目され、厚生労働省も参考にすることがあります。</p>
+
+    <h3 class="rv d3" style="margin-top:clamp(28px,4vw,40px)">LANAPがFDA承認を受けているということは</h3>
+    <ul class="rv d3" style="font-size:var(--t-body);color:var(--ink-mid);line-height:2.05;padding-left:1.2em">
+      <li>高いレベルの安全性が証明されている</li>
+      <li>効果が科学的に実証されている</li>
+      <li>長期的な実績とデータがある</li>
+      <li>信頼できる治療法である</li>
+    </ul>
+    <p class="rv d4" style="font-size:var(--t-small);color:var(--ink-soft)">※FDA承認は米国の制度です。日本の薬機法上の承認とは異なります。</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv"><span class="num">10</span> &nbsp;Questions</p>
+    <h2 class="rv d1">よくあるご質問。</h2>
+    <div class="rv d2" style="margin-top:clamp(20px,3vw,32px)">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="qm">Q.</span><span>FDAって、何のことですか？</span><span class="tg" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div><p>アメリカの食品医薬品局（Food and Drug Administration）のことです。医療機器や薬の安全性を審査する政府機関で、日本の厚生労働省に近い役割を持ちます。</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span class="qm">Q.</span><span>日本でも同じ承認ですか？</span><span class="tg" aria-hidden="true"></span>
+        </button>
+        <div class="faq-a"><div><p>FDA承認は米国の制度です。日本では別の審査制度があります。アメリカで承認された治療法は、日本でも参考にされることがあります。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="closing" class="sec-closing">
+  <div class="orb a" style="right:-24vw;top:-18vh"></div><div class="orb c"></div>
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow rv">Finally</p>
+    <p class="close-q rv d1">あわせてご覧ください</p>
+    <p class="close-msg rv d2" style="text-align:left;max-width:560px;margin-inline:auto;font-size:var(--t-small);line-height:2">
+      <strong>症例動画（YouTube）</strong><br>
+      施術時：<br>
+      https://youtu.be/wFfZKbvnmR0?si=5F6Yco_UhBetcs1k&amp;t=336<br><br>
+      術後1週間後：<br>
+      https://youtu.be/phNsvqGwrog?si=N02hiji9wiqJJbQB&amp;t=103
+    </p>
+    <p class="close-msg rv d3">ご不明な点は、担当スタッフにお尋ねください。</p>
+    <div class="sign rv d4"><div class="nm">おきとう歯科クリニック</div><div class="en">Okito Dental Clinic</div></div>
+  </div>
+</section>
+
+<aside class="disclaimer">
+  <div class="wrap">
+    <h4>自由診療（保険適用外）についてのご説明</h4>
+    <ul>
+      <li>LANAP（ラナップ）は自由診療（保険適用外）の治療です。適応可否は診察のうえ判断させていただきます。</li>
+      <li>治療後に腫れ・痛み・出血などが生じることがあります。経過には個人差があります。</li>
+      <li>FDA承認は米国の制度によるものであり、日本の薬機法上の承認とは異なります。</li>
+      <li>ご不明な点は担当医にお尋ねください。</li>
+    </ul>
+  </div>
+</aside>
+</main>
+
+<script>
+/* ここから下は完成品。原則さわらない */
+(function(){
+  'use strict';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- スクロール進捗と章ドット --------------------------- */
+  var bar = document.getElementById('progress');
+  var hero = document.getElementById('hero');
+  var dots = document.getElementById('dots');
+  var btns = dots ? Array.prototype.slice.call(dots.querySelectorAll('button')) : [];
+  var targets = btns.map(function(b){ return document.getElementById(b.dataset.go); });
+  var ticking = false;
+
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY || window.pageYOffset;
+    if (bar) bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    if (dots && hero) dots.classList.toggle('on', y > hero.offsetHeight * 0.7);
+
+    var mid = y + window.innerHeight * 0.42, cur = -1;
+    targets.forEach(function(t, i){ if (t && t.offsetTop <= mid) cur = i; });
+    btns.forEach(function(b, i){ b.classList.toggle('active', i === cur); });
+    ticking = false;
+  }
+  function requestScroll(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }
+  window.addEventListener('scroll', requestScroll, { passive:true });
+  window.addEventListener('resize', requestScroll);
+  onScroll();
+
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.dataset.go);
+      if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+    });
+  });
+
+  /* --- 出現アニメーション --------------------------------- */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* --- 写真の拡大表示 ------------------------------------- */
+  var zoomables = document.querySelectorAll('[data-zoom]');
+  if (zoomables.length){
+    var lb = document.createElement('div');
+    lb.id = 'lightbox';
+    lb.setAttribute('role','dialog');
+    lb.setAttribute('aria-modal','true');
+    lb.setAttribute('aria-label','写真の拡大表示');
+    lb.innerHTML = '<img alt=""><p class="cap"></p>';
+    document.body.appendChild(lb);
+
+    var lbImg = lb.querySelector('img');
+    var lbCap = lb.querySelector('.cap');
+
+    function openLb(src, alt, cap){
+      lbImg.src = src; lbImg.alt = alt || ''; lbCap.textContent = cap || '';
+      lb.classList.add('on'); document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){ lb.classList.remove('on'); document.body.style.overflow = ''; }
+
+    Array.prototype.forEach.call(zoomables, function(img){
+      img.addEventListener('click', function(){
+        openLb(img.currentSrc || img.src, img.alt, img.dataset.cap);
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('on')) closeLb();
+    });
+  }
+
+  /* --- Q&A アコーディオン --------------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* --- 矢印キーでセクション送り（説明時の操作用） --------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+
+    var open = document.getElementById('lightbox');
+    if (open && open.classList.contains('on')) return;
+
+    var dir = 0;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') dir = 1;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') dir = -1;
+    if (!dir) return;
+
+    e.preventDefault();
+    var y = window.scrollY + 8, idx = 0;
+    sections.forEach(function(s, i){ if (s.offsetTop <= y) idx = i; });
+    var next = Math.max(0, Math.min(sections.length - 1, idx + dir));
+    sections[next].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+  });
+})();
+</script>
+</body>
+</html>

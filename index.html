@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カウンセリング資料一覧 ｜ おきとう歯科クリニック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCFAF7;--bg-2:#F6F0E8;--surface:#FFF;--accent:#A8874F;--accent-lt:#C6AB7C;
+  --ink:#2B2320;--ink-mid:#55483F;--ink-soft:#857569;--line:rgba(168,135,79,.22);
+  --pad:clamp(20px,5vw,64px);--maxw:1080px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.8}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:var(--pad)}
+section{padding:clamp(48px,10vh,96px) 0}
+.hero-mark{font-size:12px;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+h1{font-family:"Shippori Mincho B1",serif;font-size:clamp(28px,5vw,44px);font-weight:600;line-height:1.5;margin:0 0 1rem}
+.hero-sub{color:var(--ink-mid);font-size:clamp(15px,2vw,17px);max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:clamp(16px,2.5vw,24px);margin-top:clamp(32px,4vw,48px)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,28px);transition:box-shadow .2s}
+.card:hover{box-shadow:0 8px 24px rgba(43,35,32,.08)}
+.card a{color:inherit;text-decoration:none;display:block}
+.card h3{font-family:"Shippori Mincho B1",serif;font-size:1.15rem;margin:0 0 .5rem;color:var(--ink)}
+.card .desc{font-size:.92rem;color:var(--ink-soft);margin:0 0 .75rem}
+.card .tag{display:inline-block;font-size:11px;letter-spacing:.08em;color:var(--accent);border:1px solid var(--line);padding:2px 10px;border-radius:999px}
+footer{padding:2rem 0;color:var(--ink-soft);font-size:.85rem;border-top:1px solid var(--line);margin-top:2rem}
+</style>
+</head>
+<body>
+<section id="hero">
+  <div class="wrap">
+    <div class="hero-mark">Counseling Slides 2026</div>
+    <h1>患者さん説明用<br>カウンセリング資料</h1>
+    <p class="hero-sub">院内PC・タブレットにコピーしてオフライン再生できます。各資料をタップして開いてください。</p>
+  </div>
+</section>
+<section id="list" style="background:var(--bg-2);padding-top:0">
+  <div class="wrap">
+    <div class="cards">
+      <div class="card"><a href="01_laser.html"><span class="tag">01 · navy</span><h3>レーザー治療について</h3><p class="desc">8セクション。安心・比較・3作用・まとめ・機器。原稿反映済み。</p></a></div>
+      <div class="card"><a href="02_lanap.html"><span class="tag">02 · midnight</span><h3>LANAP</h3><p class="desc">12セクション＋disclaimer。半導体・FDA・FAQ。原稿反映済み。</p></a></div>
+      <div class="card"><a href="03_spt-severe.html"><span class="tag">03 · sage</span><h3>SPT（重度）</h3><p class="desc">継続支援治療。治療後のメンテ。約3分・8セクション。</p></a></div>
+      <div class="card"><a href="04_spt-mild.html"><span class="tag">04 · champagne</span><h3>SPT（軽度）</h3><p class="desc">旧P重防→SPT。進行段階・骨の減り方・費用まで。約3分・13セクション。</p></a></div>
+      <div class="card"><a href="05_srp.html"><span class="tag">05 · sage</span><h3>SRP歯周基本治療</h3><p class="desc">表紙スライド中心。SPTへ続く。</p></a></div>
+      <div class="card"><a href="06_mc.html"><span class="tag">06 · champagne</span><h3>銀歯と言われた時</h3><p class="desc">完成原稿。3選択肢比較・自費CR工程。</p></a></div>
+      <div class="card"><a href="07_bridge.html"><span class="tag">07 · blush</span><h3>ダイレクトブリッジ</h3><p class="desc">完成原稿。66,000円（税込）。</p></a></div>
+      <div class="card"><a href="08_laminate.html"><span class="tag">08 · plum</span><h3>ラミネートダイレクトCR</h3><p class="desc">完成原稿。工程写真付き。</p></a></div>
+    </div>
+    <footer>
+      おきとう歯科クリニック ／ 作業報告: <a href="https://app.notion.com/p/okitodental/3aaca8f4270e80ec8e04df9514ec5a96">報告.md</a> · <a href="https://app.notion.com/p/okitodental/3aaca8f4270e80ec8e04df9514ec5a96">報告.html</a>
+    </footer>
+  </div>
+</section>
+</body>
+</html>
