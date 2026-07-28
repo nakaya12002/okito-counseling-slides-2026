@@ -27,7 +27,7 @@
      この :root 内の「配色」ブロックを丸ごと置き換える。
      変数名は絶対に変えない（CSS全体が壊れる）。
      ─────────────────────────────────────── */
-      /* palette: navy（ネイビー×シルバー） */
+              /* palette: navy（ネイビー×シルバー） */
   --bg:         #FAFBFC;
   --bg-2:       #EDF0F4;
   --surface:    #FFFFFF;
@@ -60,7 +60,7 @@
      1 = 標準 / 1.12 = 既定（説明用に少し大きめ）
      1.25 = かなり大きい（高齢の患者さん向け・離れた画面）
      ─────────────────────────────────────── */
-  --fs: 1.12;
+  --fs: 1.3;
   /* ══════════════════════════════════════════════ */
 
 
@@ -894,25 +894,99 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="effects" style="background:var(--bg-2)">
-  <div class="wrap wrap-narrow">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">04</span> &nbsp;Mechanism</p>
-    <h2 class="rv d1">レーザーが<br>体に与える3つの作用</h2>
-    <p class="lead rv d2"><strong>808nm波長の半導体レーザー</strong>が、細胞レベルで働きかけるとされています。</p>
-    <p class="rv d2" style="font-size:var(--t-body);color:var(--ink-mid);margin-top:1rem">体の中で何が起こるのか — 主に次の3点が挙げられます。</p>
-    <div class="notes" style="margin-top:clamp(24px,3vw,36px)">
-      <div class="note-card rv d1">
-        <h3>① 光生体調節</h3>
-        <p>細胞のエネルギー工場（ミトコンドリア）を活性化し、ATP（細胞の燃料）の産生が促進されるとされています。治癒が促進されるとされています。</p>
+    <h2 class="rv d1">レーザーが体に与える3つの作用</h2>
+    <p class="lead rv d2"><strong>808nm（ナノメートル）の光</strong>は、目に見えない波長の光です。歯ぐきの奥まで届き、細胞のはたらきに直接作用するとされています。</p>
+    <div class="split" style="margin-top:clamp(30px,4.2vw,52px);align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr))">
+      <div>
+        <div class="rv d1" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.2vw,22px);align-items:start;padding:clamp(22px,2.8vw,30px) 0;border-top:1px solid var(--line)">
+          <span style="width:2.3em;height:2.3em;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-size:calc(clamp(18px,2.1vw,23px) * var(--fs-h));line-height:1">1</span>
+          <div>
+            <h3 style="font-family:var(--serif);font-weight:500;font-size:calc(clamp(20px,2.5vw,27px) * var(--fs-h));letter-spacing:.06em;line-height:1.65;margin:0 0 .25em">細胞が元気になる</h3>
+            <p style="font-size:var(--t-small);color:var(--accent);letter-spacing:.08em;margin:0 0 .85em">光生体調節（こうせいたいちょうせつ）</p>
+            <p style="font-size:var(--t-body);color:var(--ink-mid);line-height:2.15;margin:0">細胞の中にある“エネルギー工場”（ミトコンドリア）が活発になり、細胞を動かす燃料（ATP）がたくさん作られるとされています。その結果、傷ついた組織の治りが早まるとされています。</p>
+          </div>
+        </div>
+        <div class="rv d2" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.2vw,22px);align-items:start;padding:clamp(22px,2.8vw,30px) 0;border-top:1px solid var(--line)">
+          <span style="width:2.3em;height:2.3em;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-size:calc(clamp(18px,2.1vw,23px) * var(--fs-h));line-height:1">2</span>
+          <div>
+            <h3 style="font-family:var(--serif);font-weight:500;font-size:calc(clamp(20px,2.5vw,27px) * var(--fs-h));letter-spacing:.06em;line-height:1.65;margin:0 0 .25em">奥の細菌にはたらく</h3>
+            <p style="font-size:var(--t-small);color:var(--accent);letter-spacing:.08em;margin:0 0 .85em">殺菌</p>
+            <p style="font-size:var(--t-body);color:var(--ink-mid);line-height:2.15;margin:0">歯周病に関わる細菌に、光のエネルギーが作用します。うがい薬や塗り薬では届きにくい歯ぐきの奥深くまで、はたらきかけることが期待されています。</p>
+          </div>
+        </div>
+        <div class="rv d3" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,2.2vw,22px);align-items:start;padding:clamp(22px,2.8vw,30px) 0;border-top:1px solid var(--line)">
+          <span style="width:2.3em;height:2.3em;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--latin);font-size:calc(clamp(18px,2.1vw,23px) * var(--fs-h));line-height:1">3</span>
+          <div>
+            <h3 style="font-family:var(--serif);font-weight:500;font-size:calc(clamp(20px,2.5vw,27px) * var(--fs-h));letter-spacing:.06em;line-height:1.65;margin:0 0 .25em">腫れと痛みがやわらぐ</h3>
+            <p style="font-size:var(--t-small);color:var(--accent);letter-spacing:.08em;margin:0 0 .85em">血流促進・抗炎症</p>
+            <p style="font-size:var(--t-body);color:var(--ink-mid);line-height:2.15;margin:0">血管が広がって血のめぐりが良くなり、栄養が行き渡ります。炎症や腫れ、痛みがやわらぐとされています。</p>
+          </div>
+        </div>
       </div>
-      <div class="note-card rv d2">
-        <h3>② 殺菌</h3>
-        <p>レッドコンプレックス細菌（歯周病に関わる細菌のひとつ）に光のエネルギーが作用し、薬剤では届きにくい深部まで効果が期待できるとされています。</p>
-      </div>
-      <div class="note-card rv d3">
-        <h3>③ 血流促進・抗炎症</h3>
-        <p>血管を拡張して栄養供給を助け、炎症や腫れ・痛みが軽減されるとされています。</p>
+      <div class="fig rv d2">
+        <svg viewBox="0 0 420 580" role="img" aria-label="808nmのレーザー光が歯ぐきの奥まで届き、3つの作用をもたらす図">
+          <text x="210" y="20" text-anchor="middle" font-size="17" fill="#6E7B8A" letter-spacing="1.6">808nm の光（目には見えません）</text>
+          <!-- ハンドピース -->
+          <rect x="190" y="38" width="40" height="58" rx="10" fill="#3E5878"/>
+          <rect x="196" y="50" width="28" height="4" rx="2" fill="#7A90A9"/>
+          <rect x="196" y="60" width="28" height="4" rx="2" fill="#7A90A9"/>
+          <path d="M192 96 H228 L214 120 H206 Z" fill="#7A90A9"/>
+          <!-- 光 -->
+          <g fill="none" stroke="#7A90A9" stroke-width="3" stroke-linecap="round">
+            <path d="M186 136 Q210 126 234 136"/>
+            <path d="M174 156 Q210 142 246 156"/>
+            <path d="M162 176 Q210 158 258 176"/>
+          </g>
+          <!-- 歯ぐき・組織 -->
+          <path d="M18 198 Q210 186 402 198 L402 262 Q210 274 18 262 Z" fill="#DDA7A2"/>
+          <path d="M18 198 Q210 186 402 198 L402 214 Q210 202 18 214 Z" fill="#E8BAB5"/>
+          <text x="34" y="240" font-size="17" fill="#7A3F3A" letter-spacing="1.4">歯ぐき・組織</text>
+          <!-- 奥まで届く矢印 -->
+          <path d="M300 196 V256 m-7 -9 l7 9 l7 -9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="316" y="234" font-size="16" fill="#FFFFFF" letter-spacing="1.2">奥まで</text>
+          <path d="M20 292 H400" stroke="#CBD7E4" stroke-width="1.5"/>
+          <text x="20" y="284" font-size="16" fill="#6E7B8A" letter-spacing="1.4">届いた光が起こすこと</text>
+          <g>
+            <rect x="18" y="306" width="384" height="76" rx="6" fill="#FFFFFF" stroke="#CBD7E4" stroke-width="1.5"/>
+            <circle cx="58" cy="344" r="19" fill="#3E5878"/>
+            <text x="58" y="351" text-anchor="middle" font-size="19" fill="#FFFFFF">1</text>
+            <text x="92" y="338" font-size="19" fill="#1D2530" letter-spacing="1.2">細胞が元気になる</text>
+            <text x="92" y="362" font-size="15" fill="#6E7B8A" letter-spacing="1">エネルギー（ATP）が増える</text>
+          </g>
+          <g>
+            <rect x="18" y="398" width="384" height="76" rx="6" fill="#FFFFFF" stroke="#CBD7E4" stroke-width="1.5"/>
+            <circle cx="58" cy="436" r="19" fill="#3E5878"/>
+            <text x="58" y="443" text-anchor="middle" font-size="19" fill="#FFFFFF">2</text>
+            <text x="92" y="430" font-size="19" fill="#1D2530" letter-spacing="1.2">奥の細菌にはたらく</text>
+            <text x="92" y="454" font-size="15" fill="#6E7B8A" letter-spacing="1">薬が届きにくい深さまで</text>
+          </g>
+          <g>
+            <rect x="18" y="490" width="384" height="76" rx="6" fill="#FFFFFF" stroke="#CBD7E4" stroke-width="1.5"/>
+            <circle cx="58" cy="528" r="19" fill="#3E5878"/>
+            <text x="58" y="535" text-anchor="middle" font-size="19" fill="#FFFFFF">3</text>
+            <text x="92" y="522" font-size="19" fill="#1D2530" letter-spacing="1.2">腫れと痛みがやわらぐ</text>
+            <text x="92" y="546" font-size="15" fill="#6E7B8A" letter-spacing="1">血のめぐりが良くなる</text>
+          </g>
+          <!-- アイコン -->
+          <g transform="translate(352,344)">
+            <circle r="17" fill="#EDF0F4" stroke="#7A90A9" stroke-width="2"/>
+            <ellipse cx="0" cy="0" rx="9" ry="5" fill="none" stroke="#3E5878" stroke-width="2.4" transform="rotate(-25)"/>
+          </g>
+          <g transform="translate(352,436)">
+            <rect x="-13" y="-6" width="26" height="12" rx="6" fill="#EDF0F4" stroke="#7A90A9" stroke-width="2"/>
+            <path d="M-18 0 h-5 M18 0 h5" stroke="#7A90A9" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-15 -12 L15 12" stroke="#B4123C" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(352,528)">
+            <path d="M-18 -9 Q0 -13 18 -9 M-18 9 Q0 13 18 9" fill="none" stroke="#7A90A9" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M-9 0 h14 m-5 -5 l5 5 l-5 5" fill="none" stroke="#3E5878" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
       </div>
     </div>
+    <p class="rv d4" style="font-size:var(--t-small);color:var(--ink-soft);line-height:2;margin-top:clamp(22px,3vw,32px)">※ いずれも「そうされています」という説明です。効果には個人差があり、すべての方に同じ結果が得られるわけではありません。</p>
   </div>
 </section>
 
