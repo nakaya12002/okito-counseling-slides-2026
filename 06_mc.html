@@ -27,7 +27,7 @@
      この :root 内の「配色」ブロックを丸ごと置き換える。
      変数名は絶対に変えない（CSS全体が壊れる）。
      ─────────────────────────────────────── */
-      /* palette: champagne（既定・シャンパンゴールド） */
+                    /* palette: champagne（既定・シャンパンゴールド） */
   --bg:         #FCFAF7;
   --bg-2:       #F6F0E8;
   --surface:    #FFFFFF;
@@ -55,6 +55,8 @@
   --dot:        rgba(43,35,32,.16);
   /* ══════════════════════════════════════════════ */
 
+
+  --fs: 1.3;
 
   /* --- 以下は触らない ------------------------------------ */
 
@@ -926,7 +928,7 @@ strong{ font-weight:700; color:var(--ink); }
   <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">05</span> &nbsp;Details</p>
     <h2 class="rv d1">それぞれの治療の<br>詳細比較。</h2>
-    <div class="notes" style="margin-top:clamp(28px,4vw,44px)">
+    <div class="notes" style="margin-top:clamp(28px,4vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1">
         <h3>保険の銀歯</h3>
         <p><strong>治療の本質：</strong>型取りして作る金属の詰め物</p>
@@ -1032,10 +1034,10 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="which" style="background:var(--surface)">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">08</span> &nbsp;Which One</p>
     <h2 class="rv d1">何を基準に選べばいいか？</h2>
-    <div class="notes" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1">
         <h3>「費用」を最優先するなら</h3>
         <p>→ 保険の銀歯<br>ただし、数年後のやり直しは覚悟してください。</p>

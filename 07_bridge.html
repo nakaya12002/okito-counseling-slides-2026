@@ -27,7 +27,7 @@
      この :root 内の「配色」ブロックを丸ごと置き換える。
      変数名は絶対に変えない（CSS全体が壊れる）。
      ─────────────────────────────────────── */
-      /* palette: blush（ローズベージュ） */
+                    /* palette: blush（ローズベージュ） */
   --bg:         #FDFAFA;
   --bg-2:       #F8EFEE;
   --surface:    #FFFFFF;
@@ -55,6 +55,8 @@
   --dot:        rgba(46,36,34,.16);
   /* ══════════════════════════════════════════════ */
 
+
+  --fs: 1.3;
 
   /* --- 以下は触らない ------------------------------------ */
 
@@ -862,11 +864,11 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="material">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">03</span> &nbsp;Material</p>
     <h2 class="rv d1">使用材料：<br>エステライトアステリア<br>（トクヤマデンタル社）</h2>
     <p class="lead rv d2">ダイレクトブリッジに使用するコンポジットレジンは、セラミック粒子が重量比80%以上を占める高性能素材です。</p>
-    <div class="notes rv d3" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes rv d3" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card">
         <h3>エステライトアステリアの特長</h3>
         <ul>
@@ -894,10 +896,10 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="gentle">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">05</span> &nbsp;Gentle</p>
     <h2 class="rv d1">ダイレクトブリッジが<br>「歯にやさしい」理由。</h2>
-    <div class="notes" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1"><h3>1. 両隣の歯を削らない</h3><p>従来のブリッジは支台歯を大きく削り、被せ物を装着します。一度削った歯は元に戻りません。ダイレクトブリッジは歯の表面に直接接着するため、健全な歯質を最大限に温存できます。</p></div>
       <div class="note-card rv d2"><h3>2. セメント層がない</h3><p>歯と材料が化学的に直接結合するため、境目からの二次虫歯リスクが極めて低くなります。</p></div>
       <div class="note-card rv d3"><h3>3. やり直しが容易</h3><p>万が一の破損や経年変化があった場合でも、部分的な修理や追加充填で対応できます。歯を再び削り直す必要がなく、歯の寿命を縮めません。</p></div>
@@ -918,7 +920,7 @@ strong{ font-weight:700; color:var(--ink); }
   <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">07</span> &nbsp;Notice</p>
     <h2 class="rv d1">適応と注意点。</h2>
-    <div class="notes" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1"><h3>適応となるケース</h3><ul><li>前歯部の1歯欠損（主な適応）</li><li>両隣の歯が健全、または修復範囲が小さい</li><li>咬合力が過度にかからない部位</li></ul></div>
       <div class="note-card rv d2"><h3>注意点</h3><ul><li>奥歯の欠損や広範囲の欠損には適応が難しい場合があります</li><li>強い噛みしめや歯ぎしりがある場合、破損リスクが高まります</li><li>定期的なメンテナンスで長期間の維持が期待できます</li></ul></div>
     </div>

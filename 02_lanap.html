@@ -27,7 +27,7 @@
      この :root 内の「配色」ブロックを丸ごと置き換える。
      変数名は絶対に変えない（CSS全体が壊れる）。
      ─────────────────────────────────────── */
-        /* palette: midnight（ダーク基調） */
+                            /* palette: midnight（ダーク基調） */
   --bg:         #1C1917;
   --bg-2:       #232019;
   --surface:    #2A2622;
@@ -55,6 +55,8 @@
   --dot:        rgba(245,239,230,.20);
   /* ══════════════════════════════════════════════ */
 
+
+  --fs: 1.3;
 
   /* --- 以下は触らない ------------------------------------ */
 
@@ -856,7 +858,7 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="lanap">
-  <div class="wrap wrap-narrow">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">03</span> &nbsp;What is LANAP</p>
     <h2 class="rv d1">LANAPとは？</h2>
     <p class="lead rv d2">
@@ -864,7 +866,7 @@ strong{ font-weight:700; color:var(--ink); }
       （レーザー支援新付着術）
     </p>
     <p class="rv d2">FDA承認を受けた、歯周組織の再生を目指す治療法のひとつです。</p>
-    <div class="notes" style="margin-top:clamp(24px,3vw,36px)">
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d2">
         <h3>画期的な点</h3>
         <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">
@@ -949,10 +951,10 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="context" style="background:var(--bg-2)">
-  <div class="wrap wrap-narrow">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">06</span> &nbsp;Context</p>
     <h2 class="rv d1">日本での<br>レーザー治療の現状</h2>
-    <div class="notes" style="margin-top:clamp(24px,3vw,36px)">
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1">
         <h3>LANAPについて</h3>
         <p>LANAPは日本ではまだあまり知られていない治療法です。詳しくは担当医にお尋ねください。</p>
@@ -995,7 +997,7 @@ strong{ font-weight:700; color:var(--ink); }
   <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">08</span> &nbsp;Reasons</p>
     <h2 class="rv d1">LANAPを<br>選ぶ理由</h2>
-    <div class="notes" style="margin-top:clamp(24px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="notes" style="margin-top:clamp(24px,3vw,36px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1">
         <h3>希望</h3>
         <ul style="margin:0;padding-left:1.2em;font-size:var(--t-body);color:var(--ink-mid);line-height:2">

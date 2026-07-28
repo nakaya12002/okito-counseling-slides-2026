@@ -27,7 +27,7 @@
      この :root 内の「配色」ブロックを丸ごと置き換える。
      変数名は絶対に変えない（CSS全体が壊れる）。
      ─────────────────────────────────────── */
-      /* palette: plum（モーヴ） */
+                    /* palette: plum（モーヴ） */
   --bg:         #FCFAFC;
   --bg-2:       #F3EDF3;
   --surface:    #FFFFFF;
@@ -55,6 +55,8 @@
   --dot:        rgba(41,34,43,.16);
   /* ══════════════════════════════════════════════ */
 
+
+  --fs: 1.3;
 
   /* --- 以下は触らない ------------------------------------ */
 
@@ -861,11 +863,11 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="material">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">03</span> &nbsp;Material</p>
     <h2 class="rv d1">使用材料：<br>エステライトアステリア<br>（トクヤマデンタル社）</h2>
     <p class="lead rv d2">CRは「白いプラスチック」と思われがちですが、実態はセラミック粒子が重量比80%以上を占める高性能素材です。</p>
-    <div class="notes rv d3" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes rv d3" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card">
         <h3>エステライトアステリアの特長</h3>
         <ul>
@@ -893,10 +895,10 @@ strong{ font-weight:700; color:var(--ink); }
 </section>
 
 <section id="gentle">
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <p class="eyebrow rv"><span class="num">05</span> &nbsp;Gentle</p>
     <h2 class="rv d1">ラミネートダイレクトCRが<br>「歯にやさしい」理由。</h2>
-    <div class="notes" style="margin-top:clamp(24px,4vw,40px)">
+    <div class="notes" style="margin-top:clamp(24px,4vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
       <div class="note-card rv d1"><h3>1. 削る量が最小限</h3><p>金属やセラミックの被せ物と異なり、ペースト状の材料を直接接着するため、健全な歯質を最大限に残せます。</p></div>
       <div class="note-card rv d2"><h3>2. セメント層がない</h3><p>歯と材料が化学的に直接結合するため、境目からの二次虫歯リスクが極めて低くなります。金属インレーの平均使用年数が5.4年というデータに対し、適切に行われたCR修復は10年以上の持続が期待できます。</p></div>
       <div class="note-card rv d3"><h3>3. 歯と材料の相性が良い</h3><p>金属は熱膨張係数が歯と大きく異なり、温度変化で歯に微細な亀裂を生じさせます。CRは歯質に近い物性を持つため、そのストレスが小さく歯にやさしい素材です。</p></div>
